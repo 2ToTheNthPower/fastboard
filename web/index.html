@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fastboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>⚡</text></svg>">
+</head>
+<body>
+<header id="topbar">
+  <div id="logo">⚡ fastboard</div>
+  <nav id="tabs"></nav>
+  <div id="topbar-right">
+    <input id="tag-filter" type="search" placeholder="Filter tags (regex)" spellcheck="false">
+    <button id="refresh-btn" title="Reload data now">⟳</button>
+    <label class="toggle" title="Poll for new data every 30s">
+      <input type="checkbox" id="auto-reload" checked> auto
+    </label>
+    <button id="theme-btn" title="Toggle dark mode">◐</button>
+  </div>
+</header>
+<div id="main">
+  <aside id="sidebar">
+    <section class="sidebar-section">
+      <h3>Settings</h3>
+      <div class="setting">
+        <label>Smoothing <span id="smoothing-val">0.6</span></label>
+        <input type="range" id="smoothing" min="0" max="0.999" step="0.001" value="0.6">
+      </div>
+      <div class="setting">
+        <label>Horizontal axis</label>
+        <div class="btn-group" id="xtype-group">
+          <button data-xtype="step" class="active">STEP</button>
+          <button data-xtype="relative">RELATIVE</button>
+          <button data-xtype="wall">WALL</button>
+        </div>
+      </div>
+      <div class="setting">
+        <label class="toggle"><input type="checkbox" id="log-y"> log scale Y</label>
+      </div>
+    </section>
+    <section class="sidebar-section" id="runs-section">
+      <h3>Runs <span id="run-count"></span></h3>
+      <input id="run-filter" type="search" placeholder="Filter runs (regex)" spellcheck="false">
+      <div class="run-actions">
+        <button id="runs-all">all</button>
+        <button id="runs-none">none</button>
+      </div>
+      <ul id="run-list"></ul>
+    </section>
+  </aside>
+  <main id="content">
+    <div id="dashboard"></div>
+    <div id="empty-state" hidden>
+      <h2>No data</h2>
+      <p>No event files found for this dashboard yet.</p>
+    </div>
+  </main>
+</div>
+<div id="modal" hidden>
+  <div id="modal-body"></div>
+</div>
+<div id="tooltip" hidden></div>
+<script src="/chart.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

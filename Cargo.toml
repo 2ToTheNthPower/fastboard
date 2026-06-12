@@ -1,0 +1,19 @@
+[package]
+name = "fastboard"
+version = "0.1.0"
+edition = "2021"
+description = "A fast TensorBoard reimplementation in Rust"
+license = "MIT"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+crc32c = "0.6"
+rayon = "1"
+walkdir = "2"
+
+[profile.release]
+lto = true
+codegen-units = 1
